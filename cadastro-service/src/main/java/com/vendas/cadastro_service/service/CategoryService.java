@@ -5,8 +5,6 @@ import com.vendas.cadastro_service.dto.CategoryRequestUpdateDto;
 import com.vendas.cadastro_service.dto.CategoryResponseDto;
 import com.vendas.cadastro_service.exception.CategoryAlreadyExistsException;
 import com.vendas.cadastro_service.exception.CategoryNotFoundException;
-import com.vendas.cadastro_service.exception.ClientAlreadyExistsException;
-import com.vendas.cadastro_service.exception.ClientNotFoundException;
 import com.vendas.cadastro_service.mapper.CategoryMapper;
 import com.vendas.cadastro_service.model.Category;
 import com.vendas.cadastro_service.repository.CategoryRepository;
@@ -28,7 +26,7 @@ public class CategoryService {
     @Transactional
     public CategoryResponseDto create(CategoryRequestDto dto) {
         if (categoryRepository.existsByName(dto.name())) {
-            throw new ClientAlreadyExistsException("Category already registered.");
+            throw new CategoryAlreadyExistsException("Category already registered.");
         }
         Category category = categoryMapper.toEntity(dto);
         Category saved = categoryRepository.save(category);
@@ -38,7 +36,7 @@ public class CategoryService {
     @Transactional(readOnly = true)
     public CategoryResponseDto findById(UUID id) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new ClientNotFoundException("Category not found."));
+                .orElseThrow(() -> new CategoryNotFoundException("Category not found."));
         return categoryMapper.toResponse(category);
     }
 
