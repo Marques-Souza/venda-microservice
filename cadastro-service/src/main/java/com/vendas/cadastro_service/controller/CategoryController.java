@@ -5,6 +5,10 @@ import com.vendas.cadastro_service.dto.CategoryResponseDto;
 import com.vendas.cadastro_service.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,4 +33,13 @@ public class CategoryController {
         CategoryResponseDto response = categoryService.findById(id);
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping
+    public ResponseEntity<Page<CategoryResponseDto>> findAll(
+            @RequestParam(required = false)String search,
+            @PageableDefault(page = 0, size = 10, sort = "name") Pageable pageable){
+        Page<CategoryResponseDto> response = categoryService.findAll(search, pageable);
+        return ResponseEntity.ok(response);
+    }
+
 }
