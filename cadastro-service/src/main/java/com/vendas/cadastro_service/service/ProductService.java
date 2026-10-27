@@ -59,6 +59,20 @@ public class ProductService {
     }
 
 
+    @Transactional(readOnly = true)
+    public Page<ProductResponseDto> findAll(String search, Pageable pageable){
+        Page<Product> products;
+
+        if (search != null && !search.isBlank()){
+            products = productRepository.findBySearch(search, pageable);
+        }else{
+            products = productRepository.findAllByActiveTrue(pageable);
+        }
+        return products.map(productMapper::toResponse);
+    }
+
+
+
 
 
 }

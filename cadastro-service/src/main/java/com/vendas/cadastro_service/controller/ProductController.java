@@ -38,5 +38,12 @@ public class ProductController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping
+    public ResponseEntity<Page<ProductResponseDto>> findAll(
+            @RequestParam(required = false) String search,
+            @PageableDefault(page = 0, size = 10, sort = "name") Pageable pageable){
+        Page<ProductResponseDto> response = productService.findAll(search, pageable);
+        return ResponseEntity.ok(response);
+    }
 
 }
