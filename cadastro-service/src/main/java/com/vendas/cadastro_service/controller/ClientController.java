@@ -26,8 +26,8 @@ public class ClientController {
     public ResponseEntity<ClientResponseDto> create(
             @RequestHeader("X-User-Id") UUID userId,
             @Valid @RequestBody ClientRequestDto dto){
-        ClientResponseDto respnse = clientService.create(dto, userId);
-        return ResponseEntity.status(HttpStatus.CREATED).body(respnse);
+        ClientResponseDto response = clientService.create(dto, userId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/{id}")

@@ -52,7 +52,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handlerNotFound(CategoryNotFoundException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.NOT_FOUND, ex.getMessage());
-        problem.setTitle("Client not found.");
+        problem.setTitle("Category not found.");
         return problem;
     }
 
