@@ -6,15 +6,20 @@ import com.vendas.cadastro_service.dto.ProductResponseDto;
 import com.vendas.cadastro_service.exception.CategoryInactiveException;
 import com.vendas.cadastro_service.exception.CategoryNotFoundException;
 import com.vendas.cadastro_service.exception.ProductAlreadyExistsException;
+import com.vendas.cadastro_service.exception.ProductNotFoundException;
 import com.vendas.cadastro_service.mapper.ProductMapper;
 import com.vendas.cadastro_service.model.Category;
 import com.vendas.cadastro_service.model.Product;
 import com.vendas.cadastro_service.repository.CategoryRepository;
 import com.vendas.cadastro_service.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -44,4 +49,16 @@ public class ProductService {
         Product saved = productRepository.save(product);
         return productMapper.toResponse(saved);
     }
+
+
+    @Transactional(readOnly = true)
+    public ProductResponseDto findById(UUID id){
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException("Product not found"));
+        return productMapper.toResponse(product);
+    }
+
+
+
+
 }
