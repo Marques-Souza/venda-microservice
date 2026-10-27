@@ -13,6 +13,7 @@ import java.util.UUID;
 public interface CategoryRepository extends JpaRepository<Category, UUID> {
 
     boolean existsByName(String name);
+    boolean existsByNameAndIdNot(String name, UUID id);
     Page<Category> findAllByActiveTrue(Pageable pageable);
     @Query("""
         SELECT c

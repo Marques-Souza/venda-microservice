@@ -1,6 +1,7 @@
 package com.vendas.cadastro_service.mapper;
 
 import com.vendas.cadastro_service.dto.CategoryRequestDto;
+import com.vendas.cadastro_service.dto.CategoryRequestUpdateDto;
 import com.vendas.cadastro_service.dto.CategoryResponseDto;
 import com.vendas.cadastro_service.model.Category;
 import org.mapstruct.*;
@@ -17,5 +18,5 @@ public interface CategoryMapper {
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "active", ignore = true)
-    void updateEntity(CategoryRequestDto dto, @MappingTarget Category category);
+    void updateEntity(CategoryRequestUpdateDto dto, @MappingTarget Category category);
 }

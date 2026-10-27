@@ -1,6 +1,7 @@
 package com.vendas.cadastro_service.controller;
 
 import com.vendas.cadastro_service.dto.CategoryRequestDto;
+import com.vendas.cadastro_service.dto.CategoryRequestUpdateDto;
 import com.vendas.cadastro_service.dto.CategoryResponseDto;
 import com.vendas.cadastro_service.service.CategoryService;
 import jakarta.validation.Valid;
@@ -39,6 +40,13 @@ public class CategoryController {
             @RequestParam(required = false)String search,
             @PageableDefault(page = 0, size = 10, sort = "name") Pageable pageable){
         Page<CategoryResponseDto> response = categoryService.findAll(search, pageable);
+        return ResponseEntity.ok(response);
+    }
+
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<CategoryResponseDto> update(@PathVariable UUID id, @Valid @RequestBody CategoryRequestUpdateDto dto){
+        CategoryResponseDto response = categoryService.update(id, dto);
         return ResponseEntity.ok(response);
     }
 
