@@ -3,6 +3,7 @@ package com.vendas.cadastro_service.controller;
 import com.vendas.cadastro_service.dto.ClientRequestDto;
 import com.vendas.cadastro_service.dto.ClientRequestUpdateDto;
 import com.vendas.cadastro_service.dto.ClientResponseDto;
+import com.vendas.cadastro_service.model.Category;
 import com.vendas.cadastro_service.service.ClientService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -53,4 +54,6 @@ public class ClientController {
         ClientResponseDto response = clientService.update(id, dto, userdId);
         return  ResponseEntity.ok(response);
     }
+
+
 }
