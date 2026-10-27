@@ -1,15 +1,47 @@
 package com.vendas.cadastro_service.service;
 
+import com.vendas.cadastro_service.dto.ImageUploadResult;
+import com.vendas.cadastro_service.dto.ProductRequestDto;
+import com.vendas.cadastro_service.dto.ProductResponseDto;
+import com.vendas.cadastro_service.exception.CategoryInactiveException;
+import com.vendas.cadastro_service.exception.CategoryNotFoundException;
+import com.vendas.cadastro_service.exception.ProductAlreadyExistsException;
 import com.vendas.cadastro_service.mapper.ProductMapper;
+import com.vendas.cadastro_service.model.Category;
+import com.vendas.cadastro_service.model.Product;
+import com.vendas.cadastro_service.repository.CategoryRepository;
 import com.vendas.cadastro_service.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
     private final ImageService imageService;
+
+    @Transactional
+    public ProductResponseDto create(ProductRequestDto dto, MultipartFile file){
+        if (productRepository.existsBySku(dto.sku())){
+            throw new ProductAlreadyExistsException("Product sku already registered");
+        }
+        Category category = categoryRepository.findById(dto.categoryId())
+                .orElseThrow(() -> new CategoryNotFoundException("Category not found"));
+        if (!category.isActive()){
+            throw new CategoryInactiveException("Category is inactive");
+        }
+        Product product = productMapper.toEntity(dto);
+        product.setCategory(category);
+        ImageUploadResult image = imageService.store(file);
+        product.setImageUrl(image.url());
+        product.setImagePublicId(image.publicId());
+
+        Product saved = productRepository.save(product);
+        return productMapper.toResponse(saved);
+    }
 }

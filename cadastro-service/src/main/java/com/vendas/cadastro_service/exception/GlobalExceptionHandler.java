@@ -58,6 +58,13 @@ public class GlobalExceptionHandler {
         problem.setTitle("Category not found.");
         return problem;
     }
+    @ExceptionHandler(CategoryInactiveException.class)
+    public ProblemDetail handlerCategoryInactive(CategoryInactiveException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Category not found.");
+        return problem;
+    }
 
     @ExceptionHandler(InvalidImageException.class)
     public ProblemDetail handleInvalidImage(InvalidImageException ex) {
@@ -80,6 +87,22 @@ public class GlobalExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONTENT_TOO_LARGE, "Image is too large. Maximum size is 5MB");
         problem.setTitle("Image too large");
+        return problem;
+    }
+
+    @ExceptionHandler(ProductAlreadyExistsException.class)
+    public ProblemDetail handlerAlreadyExists(ProductAlreadyExistsException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Category already exists.");
+        return problem;
+    }
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ProblemDetail handlerNotFound(ProductNotFoundException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Category not found.");
         return problem;
     }
 
