@@ -21,4 +21,7 @@ public class Category {
 
     @Column(name = "description", nullable = false, length = 250)
     private String description;
+
+    @Column(name = "active", nullable = false)
+    private boolean active = true;
 }
