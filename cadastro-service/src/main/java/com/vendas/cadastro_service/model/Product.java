@@ -26,8 +26,8 @@ public class Product {
     @Column(name = "description", nullable = false, length = 255)
     private String description;
 
-    @Column(name = "price", nullable = false, precision = 10, scale = 2)
-    private BigDecimal price;
+    @Column(name = "unit_price", nullable = false, precision = 10, scale = 2)
+    private BigDecimal unitPrice;
 
     @Column(name = "image_url", nullable = false)
     private String imageUrl;
