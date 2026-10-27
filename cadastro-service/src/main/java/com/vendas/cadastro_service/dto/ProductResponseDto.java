@@ -13,6 +13,7 @@ public record ProductResponseDto(
         String description,
         BigDecimal unitPrice,
         String imageUrl,
+        boolean active,
         CategorySummaryDto category
 ) {
 }

@@ -35,6 +35,9 @@ public class Product {
     @Column(name = "image_public_id", nullable = false, length = 255)
     private String imagePublicId;
 
+    @Column(name = "active", nullable = false)
+    private boolean active = true;
+
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
