@@ -71,6 +71,12 @@ public class ProductService {
         return products.map(productMapper::toResponse);
     }
 
+    @Transactional(readOnly = true)
+    public Page<ProductResponseDto> findAllByCategoryId(UUID categoryId, Pageable pageable){
+        return productRepository.findByCategoryIdAndActiveTrue(categoryId, pageable)
+                .map(productMapper::toResponse);
+    }
+
 
 
 

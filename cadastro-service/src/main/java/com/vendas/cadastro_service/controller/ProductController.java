@@ -46,4 +46,13 @@ public class ProductController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<Page<ProductResponseDto>> findAllByCategoryId(
+            @PathVariable UUID categoryId,
+            @PageableDefault(page = 0, size = 10, sort = "name") Pageable pageable){
+        Page<ProductResponseDto> response = productService.findAllByCategoryId(categoryId, pageable);
+        return ResponseEntity.ok(response);
+
+    }
+
 }

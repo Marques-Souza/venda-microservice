@@ -15,6 +15,7 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
     boolean existsBySkuAndIdNot(String sku, UUID id);
 
     Page<Product> findAllByActiveTrue(Pageable pageable);
+    Page<Product> findByCategoryIdAndActiveTrue(UUID categoryId, Pageable pageable);
     @Query("""
         SELECT p
                 FROM Product p
