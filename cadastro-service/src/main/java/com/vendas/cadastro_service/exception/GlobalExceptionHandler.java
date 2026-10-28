@@ -62,7 +62,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handlerCategoryInactive(CategoryInactiveException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT, ex.getMessage());
-        problem.setTitle("Category not found.");
+        problem.setTitle("Category is inactive.");
         return problem;
     }
 
@@ -94,7 +94,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handlerAlreadyExists(ProductAlreadyExistsException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT, ex.getMessage());
-        problem.setTitle("Category already exists.");
+        problem.setTitle("Product already exists.");
         return problem;
     }
 
@@ -102,7 +102,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handlerNotFound(ProductNotFoundException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.NOT_FOUND, ex.getMessage());
-        problem.setTitle("Category not found.");
+        problem.setTitle("Product not found.");
         return problem;
     }
 
