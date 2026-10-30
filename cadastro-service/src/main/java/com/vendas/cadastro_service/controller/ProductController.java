@@ -1,6 +1,7 @@
 package com.vendas.cadastro_service.controller;
 
 import com.vendas.cadastro_service.dto.ProductRequestDto;
+import com.vendas.cadastro_service.dto.ProductRequestUpdateDto;
 import com.vendas.cadastro_service.dto.ProductResponseDto;
 import com.vendas.cadastro_service.service.ProductService;
 import jakarta.validation.Valid;
@@ -51,6 +52,15 @@ public class ProductController {
             @PathVariable UUID categoryId,
             @PageableDefault(page = 0, size = 10, sort = "name") Pageable pageable){
         Page<ProductResponseDto> response = productService.findAllByCategoryId(categoryId, pageable);
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ProductResponseDto> update(
+            @PathVariable UUID id,
+            @Valid @ModelAttribute ProductRequestUpdateDto dto,
+            @RequestParam(value = "file", required = false) MultipartFile file){
+        ProductResponseDto response = productService.update(id, dto, file);
         return ResponseEntity.ok(response);
     }
 

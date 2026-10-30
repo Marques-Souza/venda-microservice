@@ -2,6 +2,7 @@ package com.vendas.cadastro_service.service;
 
 import com.vendas.cadastro_service.dto.ImageUploadResult;
 import com.vendas.cadastro_service.dto.ProductRequestDto;
+import com.vendas.cadastro_service.dto.ProductRequestUpdateDto;
 import com.vendas.cadastro_service.dto.ProductResponseDto;
 import com.vendas.cadastro_service.exception.CategoryInactiveException;
 import com.vendas.cadastro_service.exception.CategoryNotFoundException;
@@ -77,7 +78,46 @@ public class ProductService {
                 .map(productMapper::toResponse);
     }
 
+    @Transactional
+    public ProductResponseDto update(UUID id, ProductRequestUpdateDto dto, MultipartFile file){
+        Product product = productRepository.findById(id)
+                .filter(Product::isActive)
+                .orElseThrow(() -> new ProductNotFoundException("Product not found"));
+        productMapper.updateEntity(dto, product);
 
+        if (dto.categoryId() != null){
+            Category category = categoryRepository.findById(dto.categoryId())
+                    .filter(Category::isActive)
+                    .orElseThrow(() -> new CategoryInactiveException("Category is inactive"));
+            product.setCategory(category);
+        }
+
+        String oldImagePublicId = null;
+        if (file != null && !file.isEmpty()){
+            oldImagePublicId = product.getImagePublicId();
+
+            ImageUploadResult image = imageService.store(file);
+            product.setImageUrl(image.url());
+            product.setImagePublicId(image.publicId());
+        }
+
+        Product saved = productRepository.save(product);
+
+        if (oldImagePublicId != null){
+            imageService.delete(oldImagePublicId);
+        }
+
+        return productMapper.toResponse(saved);
+
+    }
+
+    @Transactional
+    public void delete(UUID id){
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException("Product not found"));
+        product.setActive(false);
+        productRepository.save(product);
+    }
 
 
 
