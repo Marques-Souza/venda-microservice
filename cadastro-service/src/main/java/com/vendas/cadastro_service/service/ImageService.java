@@ -47,4 +47,13 @@ public class ImageService {
         }
     }
 
+    public void delete(String publicId){
+        try {
+            cloudinary.uploader().destroy(publicId, ObjectUtils.emptyMap());
+
+        }catch (Exception ex){
+            throw new ImageStorageException("Could not delete image", ex);
+        }
+    }
+
 }

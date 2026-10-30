@@ -52,7 +52,12 @@ public class ProductController {
             @PageableDefault(page = 0, size = 10, sort = "name") Pageable pageable){
         Page<ProductResponseDto> response = productService.findAllByCategoryId(categoryId, pageable);
         return ResponseEntity.ok(response);
+    }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id){
+        productService.delete(id);
+        return ResponseEntity.ok().build();
     }
 
 }

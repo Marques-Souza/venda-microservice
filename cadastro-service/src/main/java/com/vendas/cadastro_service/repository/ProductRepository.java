@@ -14,15 +14,15 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
     boolean existsBySku(String sku);
     boolean existsBySkuAndIdNot(String sku, UUID id);
 
-    Page<Product> findAllByActiveTrue(Pageable pageable);
-    Page<Product> findByCategoryIdAndActiveTrue(UUID categoryId, Pageable pageable);
+    Page<Product> findByActiveTrueAndCategoryActiveTrue(Pageable pageable);
+    Page<Product> findByCategoryIdAndActiveTrueAndCategoryActiveTrue(UUID categoryId, Pageable pageable);
     @Query("""
-        SELECT p
-                FROM Product p
-                WHERE (LOWER(p.name) LIKE LOWER(CONCAT('%', :search, '%'))
-                   OR LOWER(p.sku) LIKE LOWER(CONCAT('%', :search, '%')))
-                AND p.active = true
+    SELECT p
+    FROM Product p
+    WHERE (LOWER(p.name) LIKE LOWER(CONCAT('%', :search, '%'))
+       OR LOWER(p.sku) LIKE LOWER(CONCAT('%', :search, '%')))
+      AND p.active = true
+      AND p.category.active = true
 """)
-
     Page<Product> findBySearch(@Param("search") String search, Pageable pageable);
 }

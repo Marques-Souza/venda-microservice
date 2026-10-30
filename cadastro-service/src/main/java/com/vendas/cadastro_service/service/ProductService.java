@@ -66,16 +66,18 @@ public class ProductService {
         if (search != null && !search.isBlank()){
             products = productRepository.findBySearch(search, pageable);
         }else{
-            products = productRepository.findAllByActiveTrue(pageable);
+            products = productRepository.findByActiveTrueAndCategoryActiveTrue(pageable);
         }
         return products.map(productMapper::toResponse);
     }
 
     @Transactional(readOnly = true)
     public Page<ProductResponseDto> findAllByCategoryId(UUID categoryId, Pageable pageable){
-        return productRepository.findByCategoryIdAndActiveTrue(categoryId, pageable)
+        return productRepository.findByCategoryIdAndActiveTrueAndCategoryActiveTrue(categoryId, pageable)
                 .map(productMapper::toResponse);
     }
+
+
 
 
 
