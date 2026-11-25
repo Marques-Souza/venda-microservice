@@ -1,5 +1,6 @@
 package com.vendas.usuario_service.exception;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -11,13 +12,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(EmailAlreadyExistsException.class)
     public ProblemDetail handlerAlreadyExists(EmailAlreadyExistsException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT, ex.getMessage());
-        problem.setTitle("User already exists.");
+        problem.setTitle("Email already exists.");
         return problem;
     }
 
@@ -34,9 +36,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ProblemDetail handlerDataIntegrity(DataIntegrityViolationException ex){
+    public ProblemDetail handlerDataIntegrity(DataIntegrityViolationException ex) {
+        log.error("Data integrity violation", ex);
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.CONFLICT, "Conflicting update. Try again.");
+                HttpStatus.CONFLICT, "The request conflicts with existing data.");
         problem.setTitle("Data conflict");
         return problem;
     }
