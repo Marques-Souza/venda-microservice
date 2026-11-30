@@ -1,0 +1,22 @@
+jwt:
+  secret: dGVzdC1zZWNyZXQtZm9yLWp3dC1lbmNvZGluZy0yNTYtYml0cw==
+  expiration-minutes: 60
+
+spring:
+  application:
+    name: usuario-service
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 0

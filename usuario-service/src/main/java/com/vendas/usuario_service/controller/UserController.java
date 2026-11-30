@@ -24,4 +24,8 @@ public class UserController {
         UserResponseDto response = userService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
-}
+
+
+
+    }
+
