@@ -7,6 +7,7 @@ import com.vendas.usuario_service.dto.UserResponseDto;
 import com.vendas.usuario_service.entity.User;
 import com.vendas.usuario_service.exception.EmailAlreadyExistsException;
 import com.vendas.usuario_service.exception.InvalidCredentialsException;
+import com.vendas.usuario_service.exception.UserNotFoundException;
 import com.vendas.usuario_service.mapper.UserMapper;
 import com.vendas.usuario_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -52,5 +55,12 @@ public class UserService {
         }
         String token = tokenService.generateToken(user);
         return new LoginResponseDto(token, "Bearer");
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponseDto findById(UUID id){
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found."));
+        return userMapper.toResponse(user);
     }
 }
