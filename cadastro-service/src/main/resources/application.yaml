@@ -21,3 +21,5 @@ spring:
 
 cloudinary:
   url: ${CLOUDINARY_URL}
+
+jwt: ${JWT_SECRET}
