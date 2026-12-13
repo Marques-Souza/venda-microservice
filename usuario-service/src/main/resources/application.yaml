@@ -15,6 +15,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+logging:
+  level:
+    # Prevent Hibernate from logging database rows that may contain personal data.
+    org.hibernate.orm.jdbc.error: ERROR
 admin:
   email: ${ADMIN_EMAIL}
   password: ${ADMIN_PASSWORD}

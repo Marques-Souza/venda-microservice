@@ -10,6 +10,7 @@ import com.vendas.usuario_service.exception.InvalidCredentialsException;
 import com.vendas.usuario_service.exception.UserNotFoundException;
 import com.vendas.usuario_service.mapper.UserMapper;
 import com.vendas.usuario_service.repository.UserRepository;
+import com.vendas.usuario_service.util.DatabaseConstraintUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -40,7 +41,10 @@ public class UserService {
         try {
             saved = userRepository.saveAndFlush(user);
         }catch (DataIntegrityViolationException ex){
-            throw new EmailAlreadyExistsException("Email already registered");
+            if (DatabaseConstraintUtils.isUniqueViolation(ex)) {
+                throw new EmailAlreadyExistsException("Email already registered");
+            }
+            throw ex;
         }
         return userMapper.toResponse(saved);
     }

@@ -37,7 +37,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handlerDataIntegrity(DataIntegrityViolationException ex) {
-        log.error("Data integrity violation", ex);
+        log.error("Data integrity violation");
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT, "The request conflicts with existing data.");
         problem.setTitle("Data conflict");
@@ -81,6 +81,22 @@ public class GlobalExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Address not found");
+        return problem;
+    }
+
+    @ExceptionHandler(ClientAlreadyExistsException.class)
+    public ProblemDetail handlerClientAlreadyExists(ClientAlreadyExistsException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Client already exists");
+        return problem;
+    }
+
+    @ExceptionHandler(ClientNotFoundException.class)
+    public ProblemDetail handlerClientNotFound(ClientNotFoundException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Client not found");
         return problem;
     }
 }
