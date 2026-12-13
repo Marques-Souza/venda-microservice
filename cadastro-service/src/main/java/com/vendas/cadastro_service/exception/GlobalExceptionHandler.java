@@ -15,22 +15,6 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(ClientAlreadyExistsException.class)
-    public ProblemDetail handlerAlreadyExists(ClientAlreadyExistsException ex){
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.CONFLICT, ex.getMessage());
-        problem.setTitle("Client already exists.");
-        return problem;
-    }
-
-    @ExceptionHandler(ClientNotFoundException.class)
-    public ProblemDetail handlerNotFound(ClientNotFoundException ex){
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.NOT_FOUND, ex.getMessage());
-        problem.setTitle("Client not found.");
-        return problem;
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handlerValidation(MethodArgumentNotValidException ex){
         Map<String, String> errors = new LinkedHashMap<>();
