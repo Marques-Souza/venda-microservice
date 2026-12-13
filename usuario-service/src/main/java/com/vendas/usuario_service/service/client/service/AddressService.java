@@ -6,6 +6,7 @@ import com.vendas.usuario_service.dto.client.dto.AddressRequestDto;
 import com.vendas.usuario_service.dto.client.dto.AddressResponseDto;
 import com.vendas.usuario_service.entity.Address;
 import com.vendas.usuario_service.entity.User;
+import com.vendas.usuario_service.exception.AddressNotFoundException;
 import com.vendas.usuario_service.exception.UserNotFoundException;
 import com.vendas.usuario_service.exception.ZipCodeServiceUnavailableException;
 import com.vendas.usuario_service.mapper.client.mapper.AddressMapper;
@@ -14,6 +15,7 @@ import com.vendas.usuario_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
@@ -43,6 +45,13 @@ public class AddressService {
 
         return addressMapper.toResponse(addressRepository.save(address));
 
+    }
+
+    @Transactional(readOnly = true)
+    public AddressResponseDto findByUserId(UUID userId){
+        Address address = addressRepository.findByUserId(userId)
+                .orElseThrow(() -> new AddressNotFoundException("Address not found for user with ID: " + userId));
+        return addressMapper.toResponse(address);
     }
 
     private ViaCepResponse lookupZipCode(String zipCode){

@@ -45,5 +45,11 @@ public class UserController {
         return ResponseEntity.ok(addressService.save(userId, dto));
     }
 
+    @GetMapping("/me/address")
+    public ResponseEntity<AddressResponseDto> myAddress(@AuthenticationPrincipal Jwt jwt){
+        UUID userId = UUID.fromString(jwt.getSubject());
+        return ResponseEntity.ok(addressService.findByUserId(userId));
+    }
+
     }
 

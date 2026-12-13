@@ -75,4 +75,12 @@ public class GlobalExceptionHandler {
         problem.setTitle("Zip code service unavailable");
         return problem;
     }
+
+    @ExceptionHandler(AddressNotFoundException.class)
+    public ProblemDetail handlerAddressNotFound(AddressNotFoundException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Address not found");
+        return problem;
+    }
 }
