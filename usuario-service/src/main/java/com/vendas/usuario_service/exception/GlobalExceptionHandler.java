@@ -59,4 +59,20 @@ public class GlobalExceptionHandler {
         problem.setTitle("User not found");
         return problem;
     }
+
+    @ExceptionHandler(ZipCodeNotFoundException.class)
+    public ProblemDetail handlerZipCodeNotFound(ZipCodeNotFoundException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Zip code not found");
+        return problem;
+    }
+
+    @ExceptionHandler(ZipCodeServiceUnavailableException.class)
+    public ProblemDetail handlerZipCodeUnavailable(ZipCodeServiceUnavailableException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+        problem.setTitle("Zip code service unavailable");
+        return problem;
+    }
 }
