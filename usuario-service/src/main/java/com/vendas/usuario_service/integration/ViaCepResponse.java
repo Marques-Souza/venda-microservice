@@ -1,4 +1,4 @@
-package com.vendas.usuario_service.client;
+package com.vendas.usuario_service.integration;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 

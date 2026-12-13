@@ -1,7 +1,7 @@
 package com.vendas.usuario_service.service.client.service;
 
-import com.vendas.usuario_service.client.ViaCepClient;
-import com.vendas.usuario_service.client.ViaCepResponse;
+import com.vendas.usuario_service.integration.ViaCepClient;
+import com.vendas.usuario_service.integration.ViaCepResponse;
 import com.vendas.usuario_service.dto.client.dto.AddressRequestDto;
 import com.vendas.usuario_service.dto.client.dto.AddressResponseDto;
 import com.vendas.usuario_service.entity.Address;
@@ -16,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import java.util.UUID;
