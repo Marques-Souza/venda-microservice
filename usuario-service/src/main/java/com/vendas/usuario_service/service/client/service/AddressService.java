@@ -12,6 +12,7 @@ import com.vendas.usuario_service.mapper.client.mapper.AddressMapper;
 import com.vendas.usuario_service.repository.AddressRepository;
 import com.vendas.usuario_service.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -20,6 +21,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AddressService {
 
     private final AddressRepository addressRepository;
@@ -48,6 +50,7 @@ public class AddressService {
             return viaCepClient.findByZipCode(zipCode)
                     .orElseThrow(() -> new ZipCodeServiceUnavailableException("Zip code service is unavailable."));
         } catch (RestClientException ex) {
+            log.error("ViaCEP lookup failed for zip code {}", zipCode, ex);
             throw new ZipCodeServiceUnavailableException("Zip code service is unavailable.");
         }
     }

@@ -10,6 +10,6 @@ public record ViaCepResponse(
         String bairro,
         String localidade,
         String uf,
-        boolean erro
+        Boolean erro
 ) {
 }

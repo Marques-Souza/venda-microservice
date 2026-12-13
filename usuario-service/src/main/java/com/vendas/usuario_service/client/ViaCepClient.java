@@ -13,7 +13,7 @@ import java.util.Optional;
 public class ViaCepClient {
 
     private final RestClient restClient = RestClient.builder()
-            .baseUrl("https://viacep.com.be/ws")
+            .baseUrl("https://viacep.com.br/ws")
             .build();
 
     public Optional<ViaCepResponse> findByZipCode(String zipCode){

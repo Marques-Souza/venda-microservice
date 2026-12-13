@@ -2,7 +2,10 @@ package com.vendas.usuario_service.controller;
 
 import com.vendas.usuario_service.dto.UserRequestDto;
 import com.vendas.usuario_service.dto.UserResponseDto;
+import com.vendas.usuario_service.dto.client.dto.AddressRequestDto;
+import com.vendas.usuario_service.dto.client.dto.AddressResponseDto;
 import com.vendas.usuario_service.service.UserService;
+import com.vendas.usuario_service.service.client.service.AddressService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +22,7 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+    private final AddressService addressService;
 
     @PostMapping
     public ResponseEntity<UserResponseDto> create(@Valid @RequestBody UserRequestDto dto){
@@ -33,6 +37,13 @@ public class UserController {
     }
 
 
+    @PutMapping("/me/address")
+    public ResponseEntity<AddressResponseDto> saveAddress(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody AddressRequestDto dto){
+        UUID userId = UUID.fromString(jwt.getSubject());
+        return ResponseEntity.ok(addressService.save(userId, dto));
+    }
 
     }
 
