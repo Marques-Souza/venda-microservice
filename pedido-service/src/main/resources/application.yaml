@@ -1,3 +1,16 @@
+server:
+  port:8087
+
 spring:
   application:
     name: pedido-service
+  datasource:
+    url: jdbc:postgresql://localhost:5445/pedido_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+jwt:
+  secret: ${JWT_SECRET}

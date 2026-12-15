@@ -23,8 +23,20 @@ services:
     volumes:
       - user-data:/var/lib/postgresql/data
 
+  postgres-pedido:
+    image: postgres:17-alpine
+    container_name: postgres-pedido
+    ports:
+      - "5445:5432"
+    environment:
+      POSTGRES_DB: pedido_db
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pedido-data:/var/lib/postgresql/data
 
 volumes:
   postgres-data:
   user-data:
+  pedido-data:
 
