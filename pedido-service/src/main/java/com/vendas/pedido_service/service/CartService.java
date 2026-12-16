@@ -55,7 +55,7 @@ public class CartService {
                     return created;
                 });
         item.setProductName(product.name());
-        item.setUnitPrice(product.price());
+        item.setUnitPrice(product.unitPrice());
         item.setQuantity(Math.min(MAX_QUANTITY, item.getQuantity() + dto.quantity()));
 
         return cartMapper.toResponse(cartRepository.save(cart));

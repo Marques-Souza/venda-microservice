@@ -33,7 +33,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    @ExceptionHandler(ProductNotFoundException.class)
+    @ExceptionHandler(ProductServiceUnavailableException.class)
     public ProblemDetail handlerProductUnavailable(ProductServiceUnavailableException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
