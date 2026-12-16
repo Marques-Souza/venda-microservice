@@ -24,6 +24,9 @@ public class CartItem {
     @Column(name = "product_id", nullable = false)
     private UUID productId;
 
+    @Column(name = "product_name", nullable = false, length = 150)
+    private String productName;
+
     @Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal unitPrice;
 
