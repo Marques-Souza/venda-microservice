@@ -3,6 +3,7 @@ package com.vendas.pedido_service.service;
 
 import com.vendas.pedido_service.dto.CartItemRequestDto;
 import com.vendas.pedido_service.dto.CartResponseDto;
+import com.vendas.pedido_service.exception.CartItemNotFoundException;
 import com.vendas.pedido_service.exception.ProductNotFoundException;
 import com.vendas.pedido_service.exception.ProductServiceUnavailableException;
 import com.vendas.pedido_service.integration.ProductClient;
@@ -60,6 +61,19 @@ public class CartService {
 
         return cartMapper.toResponse(cartRepository.save(cart));
 
+    }
+
+    public CartResponseDto removeItem(UUID userId, UUID productId){
+        Cart cart = cartRepository.findByUserId(userId)
+                .orElseThrow(() -> new CartItemNotFoundException("Cart item not found for user: " + userId + " and product: " + productId));
+        boolean removed = cart.getItems()
+                .removeIf(item -> item.getProductId().equals(productId));
+
+        if (!removed){
+            throw new CartItemNotFoundException("Cart item not found for user: " + userId + " and product: " + productId);
+        }
+
+        return cartMapper.toResponse(cartRepository.save(cart));
     }
 
 
