@@ -40,4 +40,12 @@ public class GlobalExceptionHandler {
         problem.setTitle("Product service unavailable");
         return problem;
     }
+
+    @ExceptionHandler(CartItemNotFoundException.class)
+    public ProblemDetail handlerCartItemNotFound(CartItemNotFoundException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Cart item not found");
+        return problem;
+    }
 }
