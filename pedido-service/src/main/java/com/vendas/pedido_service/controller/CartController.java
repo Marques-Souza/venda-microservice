@@ -26,12 +26,21 @@ public class CartController {
         return ResponseEntity.ok(cartService.getCart(userId(jwt)));
     }
 
-@PostMapping("/items")
+    @PostMapping("/items")
     public ResponseEntity<CartResponseDto> addItem(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CartItemRequestDto dto){
         return ResponseEntity.ok(cartService.addItem(userId(jwt), dto));
     }
+
+    @DeleteMapping("items/{productItem}")
+    public ResponseEntity<CartResponseDto> removeItem(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable UUID productId){
+        return ResponseEntity.ok(cartService.removeItem(userId(jwt), productId));
+    }
+
+
 
     private UUID userId(Jwt jwt){
         return UUID.fromString(jwt.getSubject());
