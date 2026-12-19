@@ -17,3 +17,6 @@ jwt:
 
 cadastro:
   base-url: http://localhost:8085
+
+usuario:
+  base-url: http://localhost:8086
