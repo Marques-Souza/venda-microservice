@@ -48,4 +48,29 @@ public class GlobalExceptionHandler {
         problem.setTitle("Cart item not found");
         return problem;
     }
+
+    @ExceptionHandler(EmptyCartException.class)
+    public ProblemDetail handlerEmptyCart(EmptyCartException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+        problem.setTitle("Empty cart");
+        return problem;
+    }
+
+    @ExceptionHandler(AddressRequiredException.class)
+    public ProblemDetail handlerAddressRequired(AddressRequiredException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+        problem.setTitle("Address required");
+        return problem;
+    }
+
+    @ExceptionHandler(UserServiceUnavailableException.class)
+    public ProblemDetail handlerUserServiceUnavailable(UserServiceUnavailableException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+        problem.setTitle("User service unavaliable");
+        return problem;
+    }
+
 }
