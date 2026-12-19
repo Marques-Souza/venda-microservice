@@ -33,7 +33,7 @@ public class CartController {
         return ResponseEntity.ok(cartService.addItem(userId(jwt), dto));
     }
 
-    @DeleteMapping("items/{productItem}")
+    @DeleteMapping("/items/{productItem}")
     public ResponseEntity<CartResponseDto> removeItem(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable UUID productId){
