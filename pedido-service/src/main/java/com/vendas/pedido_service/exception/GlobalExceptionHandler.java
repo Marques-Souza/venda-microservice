@@ -73,4 +73,13 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(OrderNotFoundException.class)
+    public ProblemDetail handlerOrderNotFound(OrderNotFoundException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Order not found");
+        return problem;
+    }
+
+
 }
