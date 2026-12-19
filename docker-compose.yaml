@@ -35,6 +35,12 @@ services:
     volumes:
       - pedido-data:/var/lib/postgresql/data
 
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: kafka-loja
+    ports:
+      - "9092:9092"
+
 volumes:
   postgres-data:
   user-data:
