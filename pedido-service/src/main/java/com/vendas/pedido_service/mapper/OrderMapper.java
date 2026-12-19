@@ -12,7 +12,7 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface OrderMapper {
 
-    @Mapping(target = "subtotal", expression = "java(item.getUnitPrice().multiply(java.math.bigDecimal.valueOf(item.getQuantity())))")
+    @Mapping(target = "subtotal", expression = "java(item.getUnitPrice().multiply(java.math.BigDecimal.valueOf(item.getQuantity())))")
     OrderItemResponseDto toItemResponse(OrderItem item);
 
     OrderResponseDto toResponse(Order order);
