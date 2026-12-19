@@ -1,10 +1,7 @@
 package com.vendas.pedido_service.service;
 
 import com.vendas.pedido_service.dto.OrderResponseDto;
-import com.vendas.pedido_service.exception.AddressRequiredException;
-import com.vendas.pedido_service.exception.EmptyCartException;
-import com.vendas.pedido_service.exception.ProductServiceUnavailableException;
-import com.vendas.pedido_service.exception.UserServiceUnavailableException;
+import com.vendas.pedido_service.exception.*;
 import com.vendas.pedido_service.integration.AddressClient;
 import com.vendas.pedido_service.integration.ProductClient;
 import com.vendas.pedido_service.integration.dto.AddressResponse;
@@ -16,10 +13,12 @@ import com.vendas.pedido_service.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClientException;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -73,6 +72,19 @@ public class OrderService {
         });
 
         return orderMapper.toResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<OrderResponseDto> findAll(UUID userId){
+        return orderMapper.toResponseList(
+                orderRepository.findByUserIdOrderByCreatedAtDesc(userId));
+    }
+
+    @Transactional(readOnly = true)
+    public OrderResponseDto findById(UUID userId, UUID orderId){
+        Order order = orderRepository.findByIdAndUserId(orderId, userId)
+                .orElseThrow(() -> new OrderNotFoundException("Order not found for user."));
+        return orderMapper.toResponse(order);
     }
 
 
