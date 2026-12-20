@@ -41,8 +41,22 @@ services:
     ports:
       - "9092:9092"
 
+  postgres-pagamento:
+    image: postgres:17-alpine
+    container_name: postgres-pagamento
+    ports:
+      - "5446:5432"
+    environment:
+        POSTGRES_DB: pagamento_db
+        POSTGRES_USER: ${DB_USERNAME}
+        POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pagamento-data:/var/lib/postgresql/data
+
+
 volumes:
   postgres-data:
   user-data:
   pedido-data:
+  pagamento-data:
 
