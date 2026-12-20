@@ -1,6 +1,7 @@
 package com.vendas.pedido_service.service;
 
 import com.vendas.pedido_service.dto.OrderResponseDto;
+import com.vendas.pedido_service.event.OrderEventPublisher;
 import com.vendas.pedido_service.exception.*;
 import com.vendas.pedido_service.integration.AddressClient;
 import com.vendas.pedido_service.integration.ProductClient;
@@ -32,6 +33,7 @@ public class OrderService {
     private final ProductClient productClient;
     private final AddressClient addressClient;
     private final TransactionTemplate transactionTemplate;
+    private final OrderEventPublisher orderEventPublisher;
 
 
 
@@ -70,6 +72,7 @@ public class OrderService {
                     .ifPresent(current -> current.getItems().clear());
             return persisted;
         });
+        orderEventPublisher.publishOrderCreated(saved);
 
         return orderMapper.toResponse(saved);
     }
