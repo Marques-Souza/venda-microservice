@@ -18,3 +18,7 @@ spring:
     producer:
       properties:
         max.bloxk.msg: 5000
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY}
+    success-url: "http://localhost:3000/pedido/sucesso?session_id={CHECKOUT_SESSION_ID}"
+    cancel-url: "http://localhost:3000/pedido/cancelado"
